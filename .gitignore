@@ -1,0 +1,23 @@
+# ISO and virtual machine images
+*.iso
+*.vdi
+*.vmdk
+*.vhd
+*.ova
+*.qcow2
+
+# Cubic workspace and build output
+cubic-project/
+output/
+
+# Sensitive files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.swp
+*~
