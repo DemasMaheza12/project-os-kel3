@@ -1,0 +1,4 @@
+# CyberNest OS - Local-only database access
+
+[mysqld]
+bind-address = 127.0.0.1
