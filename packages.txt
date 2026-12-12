@@ -1,0 +1,22 @@
+# CyberNest OS v0.1 - Baseline packages
+
+# Network utility
+curl
+
+# Web server
+apache2
+
+# Database server
+mariadb-server
+
+# PHP and extensions
+php
+libapache2-mod-php
+php-mysql
+php-gd
+php-mbstring
+php-xml
+php-curl
+
+# Firewall
+ufw
