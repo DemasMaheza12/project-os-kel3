@@ -1,14 +1,32 @@
-# ISO and virtual machine images
+# ==========================================
+# CyberNest OS - Git Ignore
+# ==========================================
+
+# ISO and disk images
 *.iso
+*.img
 *.vdi
 *.vmdk
 *.vhd
+*.vhdx
 *.ova
+*.ovf
 *.qcow2
 
-# Cubic workspace and build output
+# VirtualBox files
+*.vbox
+*.vbox-prev
+*.sav
+*.nvram
+Snapshots/
+
+# Remastering and build output
 cubic-project/
+mx-snapshot/
+snapshot/
+build/
 output/
+dist/
 
 # Sensitive files
 .env
@@ -16,8 +34,39 @@ output/
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.git-credentials
+.netrc
+credentials.json
+secrets/
+
+# Local logs and history
+*.log
+.bash_history
+.zsh_history
 
 # Temporary files
 *.tmp
 *.swp
+*.bak
 *~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor configuration
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# Node.js dependencies
+node_modules/
