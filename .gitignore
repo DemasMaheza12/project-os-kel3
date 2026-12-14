@@ -1,13 +1,25 @@
 # ISO and virtual machine images
 *.iso
+*.img
 *.vdi
 *.vmdk
 *.vhd
+*.vhdx
 *.ova
+*.ovf
 *.qcow2
 
-# Cubic workspace and build output
+# VirtualBox files
+*.vbox
+*.vbox-prev
+*.sav
+*.nvram
+Snapshots/
+
+# Remastering and build output
 cubic-project/
+snapshot/
+build/
 output/
 
 # Sensitive files
@@ -16,8 +28,29 @@ output/
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.git-credentials
+.netrc
+secrets/
+
+# Logs and command history
+*.log
+.bash_history
 
 # Temporary files
 *.tmp
 *.swp
+*.bak
 *~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor settings
+.vscode/
+.idea/

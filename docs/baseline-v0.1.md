@@ -2,125 +2,139 @@
 
 ## 1. Project Identity
 
-- OS Name: CyberNest OS
-- Version: 0.1
-- Base Distribution: Xubuntu 24.04.5 LTS
-- Architecture: amd64 (64-bit)
-- Desktop Environment: XFCE
-- Remastering Tool: Cubic
-- Virtualization Platform: VirtualBox
-- Build Status: Pre-build
-- Responsible Role: Member 1 — Project Lead & OS Builder
+| Component | Information |
+| --- | --- |
+| OS Name | CyberNest OS |
+| Version | POC v0.1 |
+| Base Distribution | MX Linux 25.3 November |
+| Architecture | AMD64 (x86_64) |
+| Desktop Environment | XFCE |
+| Init System | systemd |
+| Remastering Tool | MX Snapshot |
+| Virtualization Platform | VirtualBox |
+| Kernel | 6.12.121+deb13-amd64 |
 
 ## 2. Baseline Objective
 
-Provide a Linux foundation for daily computing and
-offline cybersecurity learning.
+Provide a stable Linux foundation for daily computing and offline cybersecurity learning.
 
-The baseline will serve as the integration platform
-for components developed by other team members.
+The baseline serves as the integration platform for system configurations, custom scripts, cybersecurity lab components, desktop customization, and learning resources.
 
-## 3. Installed Packages
+## 3. Development Environment
 
-| Component | Version |
-|---|---|
-| Apache2 | 2.4.58 |
-| MariaDB | 10.11.14 |
-| PHP | 8.3 |
-| Curl | 8.5.0 |
-| UFW | 0.36.2 |
+| Resource | Builder VM | Tester VM |
+| --- | --- | --- |
+| RAM | 6 GB | 4 GB |
+| CPU | 4 vCPU | 2 vCPU |
+| Virtual Disk | 60 GB | 25 GB |
+| Disk Format | VDI | VDI |
+| Firmware | Legacy BIOS | Legacy BIOS |
+| Network | NAT | NAT |
+| Filesystem | ext4 | ext4 |
 
-PHP extensions:
-- MySQL
-- GD
-- Mbstring
-- XML
+These configurations represent the development and testing environment, not the official minimum system requirements.
+
+## 4. Baseline Packages
+
+The following development utilities have been installed and verified on the Builder system:
+
+- Git
 - Curl
+- Wget
+- Rsync
 
-The package list is maintained in packages.txt.
-Versions may change during future rebuilds.
+Additional packages required for CyberNest OS are maintained in `packages.txt`.
 
-## 4. Network Configuration
+Cybersecurity lab packages and configurations require further integration and runtime validation.
 
-### Apache2
+## 5. Remastering
 
-- HTTP listener: 127.0.0.1:80
-- Conditional HTTPS listener: 127.0.0.1:443
-- ServerName: localhost
-- Automatic startup: disabled
+The baseline ISO was generated using MX Snapshot from an installed MX Linux system.
 
-### MariaDB
+The snapshot was created using the distribution-oriented account reset option to avoid retaining the original Builder account.
 
-- Bind address: 127.0.0.1
-- Automatic startup: disabled
+| Parameter | Result |
+| --- | --- |
+| ISO Filename | CyberNest-POC-v0.1-x64.iso |
+| ISO Size | Approximately 2.91 GiB |
+| Build Duration | 8 minutes 38 seconds |
+| Checksum | SHA256 verified |
+| Build Tool | MX Snapshot |
 
-### Firewall
+### SHA256
 
-UFW is installed but its policy and activation
-have not yet been configured or tested.
+```text
+15f3634210aa2517acf4b88fc27cc1747174d37141c9c63404d216f338265ede
+```
 
-## 5. Configuration Files
+This checksum applies specifically to the POC v0.1 ISO.
 
-- configs/apache2/ports.conf
-- configs/apache2/cybernest-servername.conf
-- configs/mariadb/99-cybernest.cnf
+## 6. Customization Verification
 
-The MariaDB configuration file is intended for
-future reproducible builds. The current Cubic
-environment uses the existing localhost binding
-in 50-server.cnf.
+A build information file was created at:
 
-## 6. Static Validation Results
+```text
+/opt/cybernest/build-info.txt
+```
+
+Verification command:
+
+```bash
+cat /opt/cybernest/build-info.txt
+```
+
+Expected output:
+
+```text
+CyberNest OS - MX Snapshot POC v0.1
+```
+
+The file was successfully retained in both the live environment and the installed system.
+
+## 7. Validation Results
 
 | Test | Result |
-|---|---|
-| Apache configuration syntax | PASS |
-| Apache automatic startup disabled | PASS |
-| MariaDB automatic startup disabled | PASS |
-| Package integrity audit | PASS |
-| APT dependency check | PASS |
-| Apache runtime test | PENDING |
-| MariaDB runtime test | PENDING |
-| PHP web integration test | PENDING |
-| Network isolation test | PENDING |
-| ISO boot test | PENDING |
+| --- | --- |
+| Original MX Linux ISO checksum | PASS |
+| Original ISO checksum signature | PASS |
+| Baseline installation | PASS |
+| ISO generation | PASS |
+| POC ISO checksum | PASS |
+| Live boot | PASS |
+| Live customization verification | PASS |
+| Installation to virtual disk | PASS |
+| Boot without installation media | PASS |
+| Installed customization verification | PASS |
+| systemd initialization | PASS |
+| Network connectivity | PASS |
+| Initial Builder account reset check | PASS |
 
-Static validation does not guarantee runtime
-functionality or network isolation.
+The validation confirms the feasibility of the MX Snapshot remastering workflow.
 
-## 7. Pending Components
+It does not certify the functionality or security of the final CyberNest OS release.
 
-- DVWA installation and application database
-- Daily Mode and Lab Mode automation
-- Firewall configuration
-- Welcome screen
-- Desktop branding and visual assets
-- Additional applications and security tools
-- Baseline setup script
-- ISO generation and testing
+## 8. Network Configuration Design
 
-## 8. Collaboration Structure
+The following configuration files are maintained for future cybersecurity lab integration:
 
-- scripts/: Custom system scripts
-- assets/: Branding and visual assets
-- configs/: System and application configuration
-- docs/: Technical documentation and test results
-- packages.txt: Required package list
-- setup.sh: Build automation script
+- `configs/apache2/ports.conf`
+- `configs/apache2/cybernest-servername.conf`
+- `configs/mariadb/99-cybernest.cnf`
 
-## 9. Build Information
+The intended configuration restricts Apache and MariaDB network listeners to localhost.
 
-Planned ISO filename:
+Firewall activation, service management, application functionality, and network isolation require runtime testing after integration.
 
-cybernest-os-0.1-amd64.iso
+## 9. Limitations
 
-ISO generation, checksum calculation, boot testing,
-and distribution are pending.
+- The POC does not include all planned CyberNest OS features.
+- Testing has been performed on VirtualBox using Legacy BIOS.
+- Physical hardware, UEFI, and Live USB compatibility have not been validated.
+- Swap file functionality has been verified, but ZRAM is not currently active.
+- A comprehensive security and sensitive-data audit is required before distribution.
 
-## 10. Limitations
+## 10. Conclusion
 
-This baseline is not the final CyberNest OS release.
+The MX Linux baseline successfully demonstrates that CyberNest OS can be remastered into a bootable and installable ISO while preserving basic system customization.
 
-Application functionality, firewall protection,
-network isolation, and installation behavior
-must be validated before the final release.
+The baseline provides a foundation for subsequent feature development, system integration, and release testing.
