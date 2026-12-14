@@ -1,7 +1,12 @@
-# CyberNest OS v0.1 - Baseline packages
+# CyberNest OS
+# Base: MX Linux 25.3
+# Package manager: APT
 
-# Network utility
+# Development and system utilities
+git
 curl
+wget
+rsync
 
 # Web server
 apache2
@@ -20,3 +25,6 @@ php-curl
 
 # Firewall
 ufw
+
+# Desktop utilities
+zenity
