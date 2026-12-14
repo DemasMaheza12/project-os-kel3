@@ -1,8 +1,4 @@
-# ==========================================
-# CyberNest OS - Git Ignore
-# ==========================================
-
-# ISO and disk images
+# ISO and virtual machine images
 *.iso
 *.img
 *.vdi
@@ -22,11 +18,9 @@ Snapshots/
 
 # Remastering and build output
 cubic-project/
-mx-snapshot/
 snapshot/
 build/
 output/
-dist/
 
 # Sensitive files
 .env
@@ -40,13 +34,11 @@ id_rsa
 id_ed25519
 .git-credentials
 .netrc
-credentials.json
 secrets/
 
-# Local logs and history
+# Logs and command history
 *.log
 .bash_history
-.zsh_history
 
 # Temporary files
 *.tmp
@@ -59,14 +51,6 @@ secrets/
 Thumbs.db
 desktop.ini
 
-# Local editor configuration
+# Local editor settings
 .vscode/
 .idea/
-
-# Python cache
-__pycache__/
-*.pyc
-.venv/
-
-# Node.js dependencies
-node_modules/
