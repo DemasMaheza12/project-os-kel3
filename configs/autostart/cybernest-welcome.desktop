@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=CyberNest Welcome
+Exec=/usr/local/share/cybernest/scripts/welcome.sh
+OnlyShowIn=XFCE;
+Terminal=false
