@@ -186,3 +186,17 @@ VirtualBox (Internal Network, misalnya `cybernest-lab`) tanpa port forwarding.
 - Modul DVWA *Insecure CAPTCHA* membutuhkan kunci reCAPTCHA dan internet, tidak tersedia offline.
 - Modul *AI Assistant* DVWA membutuhkan layanan AI eksternal atau lokal; tidak dikonfigurasi.
 - Lokasi DVWA (`/var/www/html/DVWA`) dan integrasi dengan `cyberlab`/`setup.sh` perlu disepakati dengan integrator.
+
+### Uji di VM MX Linux 2.3
+1. Intalasi DVWA - berhasil
+2. Lab-chec.sh Daily Mode - berhasil
+3. Lab  Mode dan akses browser - BErhasil
+4. Reboot, lab mode tetap mati - berhasil
+5. Lab mode dalam mode offline - berhasil
+6. Uji materi - berhasil
+7. Uji firewall - berhasil
+8. hak akses dan database mati - berhasil
+9. Isolasi antar vm - berhasil
+10. Kebersihan repo - berhasil
+
+Bukti pengujian tertera di google docs
