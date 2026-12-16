@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LOG="/var/log/cyberlab.log"
+
+usage() {
+    echo "Pemakaian: cyberlab status | cyberlab mode lab|daily"
+    exit 1
+}
+
+show_status() {
+    local aktif=0 s state
+    for s in apache2 mariadb; do
+        state=$(systemctl is-active "$s" || true)
+        echo "$s : $state"
+        if [[ $state == active ]]; then aktif=$((aktif + 1)); fi
+    done
+    case $aktif in
+        0) echo "Mode: DAILY" ;;
+        2) echo "Mode: LAB (http://127.0.0.1/dvwa/)" ;;
+        *) echo "Mode: TIDAK KONSISTEN, ulangi perintah mode" ;;
+    esac
+}
+
+set_mode() {
+    local mode=$1 aksi=stop
+    if [[ $EUID -ne 0 ]]; then exec sudo "$0" mode "$mode"; fi
+    if [[ $mode == lab ]]; then aksi=start; fi
+    if systemctl "$aksi" mariadb apache2; then
+        echo "$(date '+%F %T') user=${SUDO_USER:-root} mode=$mode OK" >> "$LOG"
+    else
+        echo "$(date '+%F %T') user=${SUDO_USER:-root} mode=$mode GAGAL" >> "$LOG"
+        exit 1
+    fi
+    show_status
+}
+
+case "${1:-} ${2:-}" in
+    "status ") show_status ;;
+    "mode lab") set_mode lab ;;
+    "mode daily") set_mode daily ;;
+    *) usage ;;
+esac
