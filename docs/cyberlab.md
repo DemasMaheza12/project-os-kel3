@@ -61,7 +61,7 @@ DVWA: https://github.com/digininja/DVWA, commit 5c41a21, lisensi GPL-3.0.
 | cyberlab mode lab, status, mode daily, log | Lulus |
 | Setelah reboot: Daily Mode, UFW aktif | Lulus |
 | Akses port 80 dan 3306 dari host Windows (host-only, Lab Mode) | Lulus (ditolak) |
-| DVWA saat jaringan diputus | BELUM DIKONFIRMASI |
+| DVWA saat jaringan diputus | Lulus |
 
 ## Kendala dan keterbatasan
 - Salah ketik pada perintah GRANT sempat menimbulkan error SQL; sudah diperbaiki.
