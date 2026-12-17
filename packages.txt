@@ -28,3 +28,4 @@ ufw
 
 # Desktop utilities
 zenity
+yad
