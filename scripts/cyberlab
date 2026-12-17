@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LOG="/var/log/cyberlab.log"
+URL="http://127.0.0.1/DVWA/login.php"
+
+usage() {
+    echo "Pemakaian: cyberlab status | cyberlab mode lab|daily"
+    exit 1
+}
+
+write_log() {
+    echo "$(date '+%F %T') user=${SUDO_USER:-root} $*" >> "$LOG"
+}
+
+show_status() {
+    local apache db
+    apache=$(systemctl is-active apache2 || true)
+    db=$(systemctl is-active mariadb || true)
+
+    echo "Apache2 : $apache"
+    echo "MariaDB : $db"
+
+    if [[ $apache == active && $db == active ]]; then
+        echo "Mode: LAB ($URL)"
+    elif [[ $apache == inactive && $db == inactive ]]; then
+        echo "Mode: DAILY"
+    else
+        echo "Mode: TIDAK KONSISTEN"
+        return 1
+    fi
+}
+
+check_isolation() {
+    local listeners
+    listeners=$(ss -H -lnt) || return 1
+
+    awk '
+        $4 ~ /:(80|443|3306)$/ {
+            if ($4 !~ /^(127\.0\.0\.1|\[::1\]):/)
+                bad=1
+            if ($4 ~ /:80$/) web=1
+            if ($4 ~ /:3306$/) db=1
+        }
+        END {exit (bad || !web || !db)}
+    ' <<< "$listeners"
+}
+
+rollback() {
+    echo "[GAGAL] Aktivasi Lab Mode dibatalkan."
+    systemctl stop apache2 mariadb || true
+    write_log "mode=lab GAGAL"
+    show_status || true
+    exit 1
+}
+
+set_mode() {
+    local mode=$1
+
+    if [[ $EUID -ne 0 ]]; then
+        exec sudo "$0" mode "$mode"
+    fi
+
+    if [[ $mode == lab ]]; then
+        echo "[INFO] Memeriksa firewall..."
+
+        if ! LC_ALL=C ufw status | grep -q '^Status: active'; then
+            echo "[GAGAL] Firewall tidak aktif."
+            rollback
+        fi
+
+        echo "[INFO] Mengaktifkan layanan lab..."
+
+        systemctl start mariadb || rollback
+        systemctl start apache2 || rollback
+
+        check_isolation || rollback
+
+        curl --noproxy '*' -fsS --max-time 10 \
+            "$URL" >/dev/null || rollback
+
+        write_log "mode=lab OK"
+        echo "[OK] Lab Mode aktif."
+
+    else
+        echo "[INFO] Menghentikan layanan lab..."
+
+        if ! systemctl stop apache2 mariadb; then
+            write_log "mode=daily GAGAL"
+            exit 1
+        fi
+
+        write_log "mode=daily OK"
+        echo "[OK] Daily Mode aktif."
+    fi
+
+    show_status
+}
+
+case "${1:-} ${2:-}" in
+    "status ") show_status ;;
+    "mode lab") set_mode lab ;;
+    "mode daily") set_mode daily ;;
+    *) usage ;;
+esac
