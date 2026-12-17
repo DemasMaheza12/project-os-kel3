@@ -41,3 +41,49 @@ DVWA tetap berfungsi pada Lab Mode melalui localhost.
 - Layanan berbagi file Samba dan NFS dinonaktifkan.
 - Pengujian dilakukan pada Builder VM.
 - ISO final masih memerlukan pengujian Live dan Install.
+
+## Additional Hardening for v1.0.1
+
+### Issue Identified
+
+During fresh installation of CyberNest OS v1.0,
+NFS and RPC services became active again, resulting
+in four warnings in the Security Check.
+
+### Mitigation
+
+Persistent systemd masking was applied to prevent
+unintended activation of unused NFS/RPC services.
+
+```sh
+sudo systemctl mask --now \
+  nfs-server.service \
+  rpc-statd.service \
+  rpcbind.socket \
+  rpcbind.service
+```
+
+### Builder Verification
+
+| Test | Result |
+|---|---|
+| Service masking | PASS |
+| Reboot persistence | PASS |
+| Daily Mode | 9 safe, 0 warnings, 0 failures |
+| Lab Mode | 11 safe, 0 warnings, 0 failures |
+| Lab integration test | ALL PASS |
+| NFS/RPC services | Inactive |
+| Daily listening entries | 4 |
+| Wildcard listeners | None detected |
+
+### Limitations
+
+NFS/RPC functionality is unavailable while masked.
+No packages were removed.
+
+The exact cause of service reactivation during
+installation has not been confirmed.
+
+Fresh installation validation of ISO v1.0.1
+is still pending.
+
