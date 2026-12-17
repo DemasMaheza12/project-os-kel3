@@ -57,10 +57,10 @@ web server dan database secara manual.
 
 ## Download
 
-| File | Description |
-|---|---|
-| CyberNest-OS-v1.0.1-x64.iso | Installation and Live Boot image |
-| CyberNest-OS-v1.0.1-x64.iso.sha256 | SHA256 checksum |
+| File | Description | Link |
+|---|---|---|
+| CyberNest-OS-v1.0.1-x64.iso | Installation and Live Boot image | https://drive.google.com/file/d/1HCVxpQvuto8SnUkWR-lRJ3nxiTmX7QNO/view?usp=drive_link |
+| CyberNest-OS-v1.0.1-x64.iso.sha256 | SHA256 checksum | https://drive.google.com/file/d/1AXkGpR39chKCGzl6ShER_mQ6t588WdCR/view?usp=drive_link |
 
 Google Drive download: Coming soon.
 
