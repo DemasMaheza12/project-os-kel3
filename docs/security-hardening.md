@@ -84,6 +84,26 @@ No packages were removed.
 The exact cause of service reactivation during
 installation has not been confirmed.
 
-Fresh installation validation of ISO v1.0.1
-is still pending.
+### Final ISO v1.0.1 Validation
+
+The updated ISO was successfully rebuilt and tested
+on 17 December 2026 using VirtualBox.
+
+| Test | Result |
+|---|---|
+| MD5 and SHA256 verification | PASS |
+| SHA256 after Windows transfer | PASS |
+| Live Boot | PASS |
+| Fresh installation | PASS |
+| Daily Mode Security Check | 9 safe, 0 warnings, 0 failures |
+| Persistent NFS/RPC masking | PASS |
+
+All four NFS/RPC systemd units remained masked after
+fresh installation without manual hardening.
+
+The previously identified NFS/RPC reactivation issue
+was resolved in the tested installation environment.
+
+Separate post-installation Lab Mode and privacy
+revalidation on v1.0.1 remain undocumented.
 
