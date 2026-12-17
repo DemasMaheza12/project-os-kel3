@@ -1,3 +1,23 @@
+<p align="center">
+  <img src="assets/logo/cybernest-logo-full.png" width="280" alt="CyberNest OS Logo">
+</p>
+
+<h1 align="center">CyberNest OS — Sentinel</h1>
+
+<p align="center">
+  Linux Daily Driver & Offline Cybersecurity Lab
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.0.1-blue">
+  <img src="https://img.shields.io/badge/base-MX%20Linux%2025.3-orange">
+  <img src="https://img.shields.io/badge/desktop-XFCE-blue">
+  <img src="https://img.shields.io/badge/architecture-x86__64-green">
+</p>
+
+<p align="center">
+  <img src="assets/wallpapers/cybernest-wallpaper.jpg" width="100%" alt="CyberNest OS Wallpaper">
+</p>
 # CyberNest OS — Sentinel
 
 > Linux Daily Driver & Offline Cybersecurity Lab
@@ -45,6 +65,24 @@ web server dan database secara manual.
 Google Drive download: Coming soon.
 
 ## Key Features
+
+## Visual Identity
+
+CyberNest OS memiliki identitas visual yang dikembangkan
+khusus untuk merepresentasikan produktivitas dan cybersecurity.
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/wallpapers/cybernest-wallpaper.jpg" width="100%">
+      <b>Desktop Wallpaper</b>
+    </td>
+    <td align="center">
+      <img src="assets/wallpapers/cybernest-login.jpg" width="100%">
+      <b>Login Wallpaper</b>
+    </td>
+  </tr>
+</table>
 
 ### Daily Mode
 
