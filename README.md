@@ -1,194 +1,330 @@
-# CyberNest OS
+# CyberNest OS — Sentinel
 
 > Linux Daily Driver & Offline Cybersecurity Lab
 
-CyberNest OS adalah proyek remastering distribusi Linux berbasis MX Linux yang dirancang untuk mahasiswa dan pemula cybersecurity. Proyek ini menggabungkan kenyamanan sistem operasi untuk aktivitas sehari-hari dengan lingkungan latihan keamanan siber lokal yang dirancang agar dapat digunakan tanpa koneksi internet.
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
+![Base](https://img.shields.io/badge/base-MX%20Linux%2025.3-orange)
+![Desktop](https://img.shields.io/badge/desktop-XFCE-lightblue)
+![Architecture](https://img.shields.io/badge/architecture-x86__64-green)
+![Init](https://img.shields.io/badge/init-systemd-red)
 
-Konsep utama CyberNest OS adalah menyediakan satu sistem operasi untuk produktivitas sekaligus pembelajaran cybersecurity, tanpa perlu berpindah ke distribusi Linux lain.
+## Overview
 
-## Fitur Utama
+CyberNest OS adalah distribusi Linux hasil remastering MX Linux
+yang dikembangkan untuk mahasiswa dan pemula cybersecurity.
+
+CyberNest OS mengintegrasikan sistem operasi untuk produktivitas
+sehari-hari dengan lingkungan pembelajaran cybersecurity lokal
+melalui dua mode penggunaan: Daily Mode dan Lab Mode.
+
+Pengguna dapat mengaktifkan lingkungan latihan cybersecurity
+tanpa harus berpindah sistem operasi atau melakukan konfigurasi
+web server dan database secara manual.
+
+## Release Information
+
+| Information | Details |
+|---|---|
+| Operating System | CyberNest OS |
+| Version | 1.0.1 |
+| Codename | Sentinel |
+| Release Date | 17 December 2026 |
+| Base Distribution | MX Linux 25.3 |
+| Desktop Environment | XFCE |
+| Architecture | x86_64 |
+| Init System | systemd |
+| Remastering Tool | MX Snapshot |
+
+## Download
+
+| File | Description |
+|---|---|
+| CyberNest-OS-v1.0.1-x64.iso | Installation and Live Boot image |
+| CyberNest-OS-v1.0.1-x64.iso.sha256 | SHA256 checksum |
+
+Google Drive download: Coming soon.
+
+## Key Features
 
 ### Daily Mode
 
-Mode default untuk aktivitas sehari-hari, seperti browsing, mengerjakan tugas, mengolah dokumen, dan multimedia. Firewall tetap aktif, sementara layanan cybersecurity lab dinonaktifkan untuk menjaga keamanan sistem.
+Mode default untuk aktivitas sehari-hari, seperti browsing,
+pengolahan dokumen, multimedia, dan kegiatan akademik.
+
+Firewall tetap aktif, sementara layanan Apache dan MariaDB
+dinonaktifkan ketika lingkungan lab tidak digunakan.
 
 ### Lab Mode
 
-Mode khusus untuk belajar cybersecurity dengan lingkungan latihan lokal berbasis Apache, MariaDB, PHP, dan DVWA (Damn Vulnerable Web Application).
+Lingkungan pembelajaran cybersecurity lokal yang terintegrasi
+dengan Apache, MariaDB, PHP, dan DVWA.
 
-Lab dirancang agar dapat diaktifkan atau dinonaktifkan melalui custom script dan hanya dapat diakses melalui localhost.
+Layanan lab dikonfigurasi agar hanya dapat diakses melalui
+localhost dan dapat diaktifkan sesuai kebutuhan.
 
-### Custom Desktop & Identity
+### CyberNest Control Center
 
-Tampilan desktop XFCE dengan konsep clean modern, dilengkapi logo, wallpaper, tema, ikon, dan identitas visual CyberNest OS yang konsisten.
+Antarmuka grafis untuk mengelola fungsi utama sistem:
 
-### System Automation
+- Mengaktifkan Lab Mode.
+- Kembali ke Daily Mode.
+- Membuka DVWA.
+- Mengakses materi pembelajaran.
+- Menjalankan Security Check.
+- Melihat log aktivitas CyberLab.
 
-Custom script berbasis Bash untuk mengelola perpindahan mode, menjalankan atau menghentikan layanan lab, menampilkan status sistem, dan mencatat aktivitas pengelolaan layanan.
+### Custom Desktop and Branding
 
-### Welcome Screen
-
-Layar sambutan yang menampilkan identitas sistem operasi, informasi mode aktif, panduan penggunaan, serta pengingat etika dalam pembelajaran cybersecurity.
+- Custom CyberNest logo.
+- XFCE desktop customization.
+- Custom desktop and login wallpapers.
+- Welcome Screen dengan informasi mode aktif.
+- Application launcher dan identitas visual CyberNest OS.
 
 ### Security Health Check
 
-Fitur pemeriksaan dasar keamanan sistem, seperti status firewall, layanan aktif, port yang terbuka, dan informasi pembaruan sistem.
+Pemeriksaan dasar keamanan sistem yang mencakup:
+
+- Status UFW firewall.
+- Status Apache dan MariaDB.
+- Isolasi listener layanan lab.
+- Pemeriksaan layanan jaringan yang tidak diperlukan.
+- Deteksi wildcard listener.
 
 ### Offline Learning Resources
 
-Materi pembelajaran, panduan, dan tantangan cybersecurity lokal sebagai sarana latihan mandiri bagi pemula tanpa memerlukan koneksi internet.
+Materi pembelajaran lokal mengenai:
+
+- Etika dan aturan cybersecurity.
+- Pengenalan lingkungan lab.
+- SQL Injection.
+- Cross-Site Scripting (XSS).
+- Command Injection.
+- Brute-force login.
+
+Seluruh latihan ditujukan untuk lingkungan lokal yang
+terisolasi dan telah mendapat izin pengujian.
 
 ## Daily Mode vs. Lab Mode
 
-| Komponen | Daily Mode | Lab Mode |
-| --- | --- | --- |
-| Penggunaan | Produktivitas harian | Pembelajaran cybersecurity |
-| Mode default saat boot | Ya | Tidak |
-| Firewall | Aktif | Tetap aktif |
-| Apache | Nonaktif | Aktif |
-| MariaDB | Nonaktif | Aktif |
-| DVWA | Tidak tersedia | Akses lokal |
-| Aplikasi harian | Tersedia | Tersedia |
+| Component | Daily Mode | Lab Mode |
+|---|---|---|
+| Default boot mode | Yes | No |
+| UFW firewall | Active | Active |
+| Apache | Inactive | Active |
+| MariaDB | Inactive | Active |
+| DVWA | Unavailable | Local access |
+| Daily applications | Available | Available |
+| Internet required for local lab | No | No |
 
-Sistem dirancang untuk kembali ke Daily Mode setiap kali melakukan boot, sehingga layanan lab hanya berjalan ketika dibutuhkan.
+## System Architecture
 
-## Teknologi
-
-| Komponen | Teknologi |
-| --- | --- |
-| Base distribution | MX Linux 25.3 |
-| Desktop environment | XFCE |
-| Remastering | MX Snapshot |
-| Installer | MX Linux Installer |
-| Package manager | APT |
-| Scripting | Bash |
-| Service management | systemd |
-| Firewall | UFW |
-| Cybersecurity lab | Apache, MariaDB, PHP, DVWA |
-| Architecture | x86_64 (AMD64) |
-| Target platform | PC/laptop, virtual machine, Live USB |
-
-## Cara Menjalankan CyberNest OS
-
-CyberNest OS dirancang untuk dijalankan melalui file ISO hasil remastering pada virtual machine maupun PC/laptop melalui Live USB.
-
-### 1. Virtual Machine (Direkomendasikan)
-
-1. Unduh file ISO CyberNest OS setelah tersedia.
-2. Buka VirtualBox dan buat virtual machine baru dengan tipe Linux (Debian 64-bit).
-3. Gunakan konfigurasi awal berikut:
-
-| Resource | Rekomendasi awal |
-| --- | --- |
-| RAM | 4 GB |
-| CPU | 2 vCPU |
-| Virtual disk | 25 GB |
-| Network | NAT |
-
-4. Pasang file ISO pada virtual optical drive.
-5. Jalankan virtual machine dan pilih opsi boot menggunakan systemd.
-6. Gunakan Live Session untuk mencoba sistem atau jalankan installer untuk melakukan instalasi permanen.
-
-Konfigurasi tersebut merupakan rekomendasi awal berdasarkan lingkungan pengujian, bukan spesifikasi minimum resmi.
-
-### 2. Live USB
-
-1. Siapkan flashdisk dengan kapasitas yang cukup untuk file ISO.
-2. Buat bootable USB menggunakan Rufus atau Ventoy.
-3. Restart PC/laptop dan pilih USB melalui boot menu.
-4. Jalankan CyberNest OS dalam Live Session tanpa menginstalnya ke penyimpanan utama.
-
-Cadangkan data flashdisk sebelum membuat bootable USB karena proses tersebut dapat menghapus data.
-
-Dukungan Live USB dan perangkat fisik masih memerlukan pengujian lebih lanjut.
-
-### 3. Menggunakan Daily Mode dan Lab Mode
-
-CyberNest OS dirancang memulai setiap sesi boot dalam Daily Mode.
-
-Untuk mengaktifkan Lab Mode:
-
-```bash
-cyberlab mode lab
+```mermaid
+flowchart TD
+    A[CyberNest OS] --> B[XFCE Desktop]
+    B --> C[CyberNest Control Center]
+    C --> D[CyberLab CLI]
+    D --> E[Daily Mode]
+    D --> F[Lab Mode]
+    E --> G[Lab Services Stopped]
+    F --> H[Apache and MariaDB]
+    H --> I[Local DVWA]
+    D --> J[Activity Log]
+    C --> K[Security Check]
+    K --> L[Firewall and Service Validation]
 ```
 
-Layanan cybersecurity lab akan diaktifkan dan DVWA dapat diakses melalui browser menggunakan alamat localhost yang telah dikonfigurasi.
+## Technology Stack
 
-Untuk melihat mode dan status layanan:
+| Component | Technology |
+|---|---|
+| Base OS | MX Linux 25.3 |
+| Desktop | XFCE |
+| Service Management | systemd |
+| Package Management | APT |
+| System Automation | Bash |
+| GUI Automation | YAD |
+| Firewall | UFW |
+| Web Server | Apache |
+| Database | MariaDB |
+| Web Runtime | PHP |
+| Cybersecurity Lab | DVWA 2.5 |
+| Virtualization | VirtualBox |
+| Remastering | MX Snapshot |
+
+## Installation Guide
+
+### Recommended Virtual Machine Configuration
+
+CyberNest OS telah diuji menggunakan VirtualBox dengan
+konfigurasi berikut:
+
+| Resource | Configuration |
+|---|---|
+| RAM | 4 GB |
+| CPU | 2 vCPU |
+| Virtual Disk | 25 GB |
+| Network | NAT |
+| OS Type | Linux / Debian 64-bit |
+
+Konfigurasi tersebut merupakan lingkungan pengujian,
+bukan spesifikasi minimum resmi.
+
+### Installation Steps
+
+1. Download ISO CyberNest OS v1.0.1.
+2. Buat virtual machine baru menggunakan VirtualBox.
+3. Pasang ISO pada virtual optical drive.
+4. Jalankan virtual machine.
+5. Pilih opsi boot menggunakan systemd.
+6. Gunakan Live Session untuk mencoba sistem.
+7. Jalankan MX Installer untuk instalasi permanen.
+8. Setelah instalasi selesai, reboot dan lepaskan ISO.
+9. Login menggunakan akun yang dibuat saat instalasi.
+
+## Usage Guide
+
+### Open CyberNest Control Center
+
+```bash
+cybernest-control
+```
+
+### Check Current Mode
 
 ```bash
 cyberlab status
 ```
 
-Untuk kembali ke Daily Mode:
+### Activate Lab Mode
+
+```bash
+cyberlab mode lab
+```
+
+Setelah Lab Mode aktif, aplikasi DVWA dapat diakses melalui:
+
+http://127.0.0.1/DVWA/login.php
+
+### Return to Daily Mode
 
 ```bash
 cyberlab mode daily
 ```
 
-Perintah tersebut merupakan antarmuka yang dirancang untuk CyberNest OS dan ketersediaannya mengikuti implementasi pada versi ISO yang dirilis.
+### Run Security Health Check
 
-## Struktur Repository
+```bash
+sudo secheck
+```
+
+### View CyberLab Activity Log
+
+```bash
+sudo tail -n 30 /var/log/cyberlab.log
+```
+
+## Security Hardening
+
+CyberNest OS menerapkan konfigurasi keamanan dasar melalui:
+
+- UFW firewall.
+- Localhost-only Apache dan MariaDB.
+- Penonaktifan startup otomatis layanan lab.
+- Penonaktifan layanan jaringan yang tidak diperlukan.
+- Persistent masking pada layanan NFS/RPC dan Avahi.
+- Pengecualian data pribadi Builder saat remastering.
+
+Pada versi 1.0.1, masking NFS/RPC diterapkan untuk
+mencegah layanan tersebut aktif kembali setelah instalasi.
+
+Dokumentasi lebih lanjut:
+[Security Hardening](docs/security-hardening.md)
+
+## Testing and Validation
+
+| Test | Result | Environment |
+|---|---|---|
+| ISO build | PASS | Builder v1.0.1 |
+| MD5 verification | PASS | Builder v1.0.1 |
+| SHA256 verification | PASS | Builder v1.0.1 |
+| SHA256 after file transfer | PASS | Windows |
+| Live Boot | PASS | ISO v1.0.1 |
+| Fresh Installation | PASS | ISO v1.0.1 |
+| Daily Mode Security Check | 9 safe, 0 warnings, 0 failures | Fresh install v1.0.1 |
+| NFS/RPC masking | 4 units masked | Fresh install v1.0.1 |
+| Lab Mode Security Check | 11 safe, 0 warnings, 0 failures | Builder |
+| Lab integration test | All PASS | Builder |
+| DVWA functionality | PASS | Builder and v1.0 |
+| Offline lab materials | PASS | Builder |
+
+Hasil pemeriksaan keamanan menunjukkan kondisi pemeriksaan
+yang diimplementasikan oleh script secheck, bukan jaminan
+bahwa sistem sepenuhnya bebas dari kerentanan.
+
+Pengujian ulang Lab Mode dan audit privasi secara terpisah
+pada fresh install v1.0.1 belum didokumentasikan.
+
+## Repository Structure
 
 ```text
 project-os-kel3/
-├── assets/        # Logo, wallpaper, dan aset visual
-├── configs/       # Konfigurasi sistem dan layanan
-├── scripts/       # Custom scripts
-├── docs/          # Dokumentasi proyek
-├── packages.txt   # Daftar paket
-├── setup.sh       # Script integrasi sistem
-└── README.md      # Informasi proyek
+├── assets/       # Logo, wallpapers, and visual assets
+├── configs/      # System and service configurations
+├── scripts/      # CyberNest custom scripts
+├── docs/         # Project documentation
+├── tests/        # Integration testing scripts
+├── packages.txt  # Package list
+├── setup.sh      # Baseline integration script
+└── README.md     # Project overview
 ```
 
-Repository ini digunakan sebagai pusat pengembangan source code, konfigurasi, aset visual, dan dokumentasi CyberNest OS.
+## Development Team
 
-## Tim Pengembang
+CyberNest OS dikembangkan oleh Kelompok 3 sebagai proyek
+Ujian Akhir Semester mata kuliah Sistem Operasi.
 
-CyberNest OS dikembangkan oleh Kelompok 3 sebagai proyek akademik UAS Sistem Operasi.
+| Contributor | Contribution |
+|---|---|
+| [DemasMaheza12](https://github.com/DemasMaheza12) | System Builder, Integration, Control Center, Hardening, Remastering |
+| [MRayhanMubarok01](https://github.com/MRayhanMubarok01) | DVWA Integration, Lab Configuration, Learning Materials |
+| [Salsaaax](https://github.com/Salsaaax) | UI Customization, Branding, Welcome Screen |
+| [candraalfian09](https://github.com/candraalfian09) | CyberLab CLI, Security Health Check |
 
-| Anggota | Peran | Tanggung Jawab |
-| --- | --- | --- |
-| Anggota 1 | System Builder & Integrator | Base OS, integrasi sistem, remastering, dan distribusi ISO |
-| Anggota 2 | Cybersecurity Lab Developer | Daily/Lab Mode, DVWA, konfigurasi layanan, dan script cyberlab |
-| Anggota 3 | UI & Branding Developer | Identitas visual, desktop XFCE, dan welcome screen |
-| Anggota 4 | Security & Quality Assurance | Security Health Check, materi pembelajaran, dan pengujian sistem |
+## Known Limitations
 
-## Tujuan Pengembangan
+- Pengujian utama dilakukan menggunakan VirtualBox.
+- Kompatibilitas perangkat fisik dan Live USB belum diuji.
+- Security Check bukan pengganti audit keamanan menyeluruh.
+- Pemeriksaan pembaruan paket belum diimplementasikan
+  dalam Security Check.
+- Fungsi NFS/RPC tidak tersedia selama layanan di-mask.
+- setup.sh hanya mencakup integrasi baseline dan belum
+  mereproduksi seluruh konfigurasi ISO secara otomatis.
 
-CyberNest OS dirancang untuk menjembatani kebutuhan produktivitas dan pembelajaran cybersecurity dalam satu distribusi Linux.
+## Security and Ethical Usage
 
-Nilai tambah utamanya adalah lingkungan lab offline yang terintegrasi dengan pengelolaan layanan sistem melalui Daily Mode dan Lab Mode, bukan sekadar penambahan tools keamanan.
+CyberNest OS dibuat untuk tujuan pendidikan.
 
-Proyek ini juga menjadi sarana penerapan konsep Sistem Operasi, seperti:
+Lingkungan DVWA hanya boleh digunakan pada sistem lokal
+atau lingkungan yang memiliki izin pengujian.
 
-- Manajemen proses dan layanan.
-- Manajemen pengguna dan hak akses.
-- Manajemen paket dan konfigurasi sistem.
-- Otomatisasi menggunakan shell scripting.
-- Keamanan sistem dan jaringan.
-- Remastering dan distribusi sistem operasi.
+CyberNest OS tidak dirancang sebagai public-facing server
+atau untuk melakukan pengujian terhadap sistem pihak lain
+tanpa izin.
 
-## Keamanan dan Etika Penggunaan
-
-CyberNest OS ditujukan untuk pembelajaran cybersecurity secara etis dan bertanggung jawab.
-
-Lingkungan lab dirancang untuk penggunaan lokal dengan firewall tetap aktif dan layanan lab tidak diekspos ke jaringan publik.
-
-Pengguna hanya diperbolehkan melakukan pengujian keamanan pada lingkungan lokal atau sistem yang telah memberikan izin pengujian.
-
-CyberNest OS bukan merupakan server publik dan tidak ditujukan untuk menyerang sistem pihak lain.
-
-## Referensi
+## References
 
 - [MX Linux](https://mxlinux.org/)
 - [Debian](https://www.debian.org/)
 - [XFCE](https://www.xfce.org/)
-- [Apache HTTP Server](https://httpd.apache.org/)
+- [Apache](https://httpd.apache.org/)
 - [MariaDB](https://mariadb.org/)
 - [PHP](https://www.php.net/)
 - [DVWA](https://github.com/digininja/DVWA)
 
 ---
 
-Proyek akademik — Kelompok 3 | UAS Sistem Operasi.
+CyberNest OS — Sentinel v1.0.1
+
+Developed by Group 3 — Operating Systems Final Project 2026.
