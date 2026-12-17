@@ -69,3 +69,55 @@ DVWA: https://github.com/digininja/DVWA, commit 5c41a21, lisensi GPL-3.0.
 - Password database DVWA memakai nilai bawaan; hanya untuk lab lokal.
 - Belum diuji pada ISO hasil remaster, UEFI, dan perangkat fisik.
 - Instalasi DVWA dan UFW belum masuk setup.sh (koordinasi dengan Anggota 1).
+
+## Pembaruan Integrasi CyberNest OS
+
+Tanggal: 17 Desember 2026.
+
+CyberLab telah diintegrasikan dengan implementasi
+DVWA lokal dari Anggota 3 dan Security Check (PR #6).
+
+### Konfigurasi aktual
+
+- URL DVWA: http://127.0.0.1/DVWA/login.php
+- Apache: localhost port 80.
+- MariaDB: localhost port 3306.
+- UFW: aktif.
+- Apache dan MariaDB tidak aktif otomatis saat boot.
+- Mode default yang ditargetkan: Daily Mode.
+- Materi pembelajaran: /usr/share/cybernest/cyberlab/
+
+Prosedur instalasi sebelumnya merupakan dokumentasi
+pengembangan awal, bukan instruksi instalasi ulang
+pada CyberNest Builder yang sudah terintegrasi.
+
+### Peningkatan CyberLab
+
+- Pemeriksaan firewall sebelum aktivasi Lab Mode.
+- Validasi isolasi listener layanan lab.
+- Penanganan kegagalan aktivasi layanan.
+- Pencatatan aktivitas pergantian mode.
+- Kompatibilitas dengan Security Check.
+
+### Pengujian integrasi
+
+| Pengujian | Hasil |
+|---|---|
+| Aktivasi Lab Mode | Lulus |
+| Aktivasi Daily Mode | Lulus |
+| CyberLab status | Lulus |
+| Apache dan MariaDB localhost-only | Lulus |
+| DVWA HTTP 200 | Lulus |
+| Akses direktori .git ditolak | Lulus |
+| Apache pada alamat non-loopback | Tidak merespons |
+| Port lab tertutup pada Daily Mode | Lulus |
+| Logging pergantian mode | Lulus |
+| Security Check pada Lab Mode | 4 aman, 7 peringatan, 0 gagal |
+
+### Pengujian lanjutan
+
+- Pengujian rollback saat aktivasi gagal.
+- Hardening layanan jaringan bawaan.
+- Verifikasi Daily Mode setelah reboot versi terbaru.
+- Pengujian isolasi antar-VM.
+- Pengujian ISO final.
