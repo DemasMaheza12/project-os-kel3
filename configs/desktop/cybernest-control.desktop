@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CyberNest Control Center
+Comment=Manage CyberLab and system security
+Exec=/usr/local/bin/cybernest-control
+Icon=/usr/local/share/cybernest/logo/cybernest-logo.png
+Terminal=false
+Categories=System;Security;
+StartupNotify=true
